@@ -16,6 +16,11 @@ cask "adb-auto-connect" do
 
   app "ADB Auto Connect.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/ADB Auto Connect.app"]
+  end
+
   zap trash: [
     "~/Library/Preferences/com.harshvyas.adb-auto-connect.plist",
   ]
@@ -24,8 +29,5 @@ cask "adb-auto-connect" do
     ADB Auto Connect requires Android Platform-Tools (`adb`).
     If you don't have Android Studio installed, install `adb` via:
       brew install --cask android-platform-tools
-
-    Because this release is ad-hoc signed, clear macOS Gatekeeper quarantine once before first launch:
-      xattr -dr com.apple.quarantine "/Applications/ADB Auto Connect.app"
   EOS
 end
