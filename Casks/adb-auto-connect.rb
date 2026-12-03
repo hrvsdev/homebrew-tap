@@ -16,9 +16,10 @@ cask "adb-auto-connect" do
 
   app "ADB Auto Connect.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/ADB Auto Connect.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/ADB Auto Connect.app"],
+        must_succeed: false
   end
 
   zap trash: [
